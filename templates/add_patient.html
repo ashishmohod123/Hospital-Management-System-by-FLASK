@@ -1,0 +1,19 @@
+{% extends "base.html" %}
+{% block title %}Add Patient{% endblock %}
+{% block content %}
+<h4>Add Patient</h4>
+<form method="POST">
+  <div class="mb-3"><label class="form-label">Name</label><input class="form-control" name="name" required></div>
+  <div class="mb-3"><label class="form-label">Age</label><input type="number" class="form-control" name="age" required></div>
+  <div class="mb-3">
+    <label class="form-label">Gender</label>
+    <select class="form-select" name="gender">
+      <option>Male</option><option>Female</option><option>Other</option>
+    </select>
+  </div>
+  <div class="mb-3"><label class="form-label">Phone</label><input class="form-control" name="phone"></div>
+  <div class="mb-3"><label class="form-label">Address</label><textarea class="form-control" name="address"></textarea></div>
+  <button class="btn btn-success" type="submit">Save</button>
+  <a class="btn btn-secondary" href="{{ url_for('patients') }}">Back</a>
+</form>
+{% endblock %}

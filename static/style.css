@@ -1,0 +1,135 @@
+/* ===== Global Styles ===== */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Inter", Arial, sans-serif;
+  background: #eef2f5;
+  padding: 40px 15px;
+  color: #333;
+}
+
+/* ===== Container ===== */
+
+.container {
+  max-width: 800px;
+  margin: auto;
+  background: #ffffff;
+  padding: 35px 40px;
+  border-radius: 18px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08);
+  animation: fadeIn 0.4s ease;
+}
+
+/* ===== Page Title ===== */
+
+.page-title {
+  text-align: center;
+  font-size: 32px;
+  font-weight: 700;
+  margin-bottom: 25px;
+  letter-spacing: -0.5px;
+  color: #222f3e;
+}
+
+/* ===== List Styling ===== */
+
+ul {
+  list-style: none;
+  margin-top: 15px;
+}
+
+/* Card-like list items */
+.doctor-item,
+.patient-item {
+  background: #f9fafc;
+  padding: 18px 20px;
+  margin-bottom: 15px;
+  border-radius: 12px;
+  display: flex;
+  flex-direction: column;
+  border-left: 6px solid #4a90e2;
+  transition: 0.25s ease;
+}
+
+/* Hover effect */
+.doctor-item:hover,
+.patient-item:hover {
+  background: #f3f7fc;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+}
+
+/* Text formatting inside list items */
+.patient-name,
+.doctor-name {
+  font-size: 18px;
+  font-weight: 600;
+}
+
+.patient-id,
+.doctor-id {
+  font-weight: 700;
+  color: #4a90e2;
+  margin-bottom: 5px;
+}
+
+.patient-age,
+.patient-doctor,
+.doctor-specialization {
+  font-size: 15px;
+  color: #555;
+  margin-top: 4px;
+}
+
+/* ===== No Data Message ===== */
+
+.no-data {
+  text-align: center;
+  padding: 18px;
+  color: #777;
+  background: #f1f3f5;
+  border-radius: 10px;
+  margin-top: 15px;
+}
+
+/* ===== Back / Navigation Link ===== */
+
+.back-link {
+  display: inline-block;
+  margin-top: 25px;
+  padding: 12px 20px;
+  background: #4a90e2;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: 600;
+  transition: 0.25s ease;
+}
+
+.back-link:hover {
+  background: #3b78c4;
+  transform: translateY(-2px);
+}
+
+/* ===== Animation ===== */
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+body { background: #f7f9fc; }
+.card { border-radius: .5rem; }
+.table > tbody > tr > td { vertical-align: middle; }

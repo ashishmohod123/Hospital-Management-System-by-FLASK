@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Book Appointment{% endblock %}
+{% block content %}
+<h4>Book Appointment</h4>
+
+{% if not patients or not doctors %}
+  <div class="alert alert-warning">
+    <strong>Note:</strong>
+    {% if not patients %} There are no patients. <a href="{{ url_for('add_patient') }}">Add patient</a>. {% endif %}
+    {% if not doctors %} There are no doctors. <a href="{{ url_for('add_doctor') }}">Add doctor</a>. {% endif %}
+  </div>
+{% endif %}
+
+<form method="POST">
+  <div class="mb-3">
+    <label class="form-label">Patient</label>
+    <select class="form-select" name="patient_id" required>
+      <option value="">Select patient</option>
+      {% for p in patients %}<option value="{{ p['id'] }}">{{ p['name'] }}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Doctor</label>
+    <select class="form-select" name="doctor_id" required>
+      <option value="">Select doctor</option>
+      {% for d in doctors %}<option value="{{ d['id'] }}">{{ d['name'] }}{% if d.get('speciality') %} - {{ d['speciality'] }}{% endif %}</option>{% endfor %}
+    </select>
+  </div>
+  <div class="mb-3">
+    <label class="form-label">Date & Time</label>
+    <input type="datetime-local" class="form-control" name="appointment_datetime" required>
+    <div class="form-text">Use the browser date-time picker (local time).</div>
+  </div>
+  <div class="mb-3"><label class="form-label">Notes</label><textarea class="form-control" name="notes"></textarea></div>
+  <button class="btn btn-success" type="submit">Book</button>
+  <a class="btn btn-secondary" href="{{ url_for('appointments') }}">Back</a>
+</form>
+{% endblock %}

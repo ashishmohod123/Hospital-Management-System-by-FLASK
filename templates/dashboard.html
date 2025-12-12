@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Dashboard{% endblock %}
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6>Doctors</h6>
+        <h3>{{ doctors_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6>Patients</h6>
+        <h3>{{ patients_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6>Appointments</h6>
+        <h3>{{ appointments_count }}</h3>
+      </div>
+    </div>
+  </div>
+  <div class="col-md-3">
+    <div class="card text-center">
+      <div class="card-body">
+        <h6>Bills</h6>
+        <h3>{{ bills_count }}</h3>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="card mt-4">
+  <div class="card-body">
+    <h5 class="card-title">Appointments (last 10 days)</h5>
+    <canvas id="apptsChart" height="80"></canvas>
+    <script>
+      window.onload = function() {
+        const days = {{ chart_days|tojson }};
+        const counts = {{ chart_counts|tojson }};
+        window.hmsChartData = { labels: days, data: counts };
+      }
+    </script>
+  </div>
+</div>
+{% endblock %}

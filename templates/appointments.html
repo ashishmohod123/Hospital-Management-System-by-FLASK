@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Appointments{% endblock %}
+{% block content %}
+<div class="d-flex justify-content-between align-items-center mb-3">
+  <h4>Appointments</h4>
+  <a class="btn btn-success" href="{{ url_for('add_appointment') }}">Book Appointment</a>
+</div>
+
+{% if not patients or not doctors %}
+  <div class="alert alert-warning">
+    {% if not patients %}No patients yet. Please <a href="{{ url_for('add_patient') }}">add a patient</a>.{% endif %}
+    {% if not doctors %} No doctors yet. Please <a href="{{ url_for('add_doctor') }}">add a doctor</a>.{% endif %}
+  </div>
+{% endif %}
+
+<table class="table table-bordered">
+  <thead><tr><th>#</th><th>Patient</th><th>Doctor</th><th>Date & Time</th><th>Status</th><th>Notes</th><th>Action</th></tr></thead>
+  <tbody>
+    {% for a in appointments %}
+    <tr>
+      <td>{{ a['id'] }}</td>
+      <td>{{ a['patient_name'] or 'N/A' }}</td>
+      <td>{{ a['doctor_name'] or 'N/A' }}</td>
+      <td>{{ a['appointment_datetime'] or 'N/A' }}</td>
+      <td>{{ a['status'] }}</td>
+      <td>{{ a['notes'] }}</td>
+      <td>
+        {% if a['status'] != 'cancelled' %}
+          <a class="btn btn-sm btn-warning" href="{{ url_for('cancel_appointment', aid=a['id']) }}" onclick="return confirm('Cancel?')">Cancel</a>
+        {% endif %}
+      </td>
+    </tr>
+    {% else %}
+    <tr><td colspan="7" class="text-center">No appointments found.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

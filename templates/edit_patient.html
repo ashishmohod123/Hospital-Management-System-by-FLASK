@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% block title %}Edit Patient{% endblock %}
+{% block content %}
+<h4>Edit Patient</h4>
+<form method="POST">
+  <div class="mb-3"><label class="form-label">Name</label><input class="form-control" name="name" value="{{ p['name'] }}" required></div>
+  <div class="mb-3"><label class="form-label">Age</label><input type="number" class="form-control" name="age" value="{{ p['age'] }}" required></div>
+  <div class="mb-3">
+    <label class="form-label">Gender</label>
+    <select class="form-select" name="gender">
+      <option {% if p['gender']=='Male' %}selected{% endif %}>Male</option>
+      <option {% if p['gender']=='Female' %}selected{% endif %}>Female</option>
+      <option {% if p['gender']=='Other' %}selected{% endif %}>Other</option>
+    </select>
+  </div>
+  <div class="mb-3"><label class="form-label">Phone</label><input class="form-control" name="phone" value="{{ p['phone'] }}"></div>
+  <div class="mb-3"><label class="form-label">Address</label><textarea class="form-control" name="address">{{ p['address'] }}</textarea></div>
+  <button class="btn btn-primary" type="submit">Update</button>
+  <a class="btn btn-secondary" href="{{ url_for('patients') }}">Back</a>
+</form>
+{% endblock %}
