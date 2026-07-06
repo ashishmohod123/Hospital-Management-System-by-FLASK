@@ -1,4 +1,4 @@
-# Hospital Database System (Flask + MySQL)
+# MediCure System (Flask + MySQL)
 
 This is a minimal Flask app that connects to a MySQL database.
 Update the MySQL credentials in app.py before running.
